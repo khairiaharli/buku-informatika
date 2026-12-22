@@ -22,7 +22,7 @@ window.KURIKULUM = [
     ringkasan: 'Antarmuka Google Docs, pemformatan teks & paragraf, Page Setup, gambar, kolaborasi Share, tabel & surat resmi.',
     kataKunci: 'google docs margin orientasi wrap text share viewer commenter editor tabel surat',
     file: 'js/materi/k7-pengolah-kata.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k7-internet',
@@ -34,7 +34,7 @@ window.KURIKULUM = [
     ringkasan: 'LAN vs Internet, infrastruktur kabel laut, 1G–5G, IP & DNS, Web Browser vs Search Engine, IoT, & prompting AI.',
     kataKunci: 'lan internet fiber optik isp bts wifi dns ip address iot browser search engine ai prompt',
     file: 'js/materi/k7-internet.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k7-literasi-hoaks',
