@@ -876,7 +876,7 @@ window.MATERI_DATA['k8-data-terstruktur'] = {
           options: [
             'Karena Google Sheets hanya bisa menyimpan maksimal 2 huruf per sel',
             'Agar warna latar belakang sel tidak berubah sendiri',
-            'Karena komputer membedakan spasi dan huruf, sehingga penulisan yang tidak seragam akan dianggap sebagai tiga kelas yang berbeda saat disaring (Filter) atau direkap',
+            'Karena komputer membaca spasi dan huruf, sehingga penulisan yang tidak seragam akan dianggap sebagai tiga kelas yang berbeda saat disaring (Filter) atau direkap',
             'Karena angka Romawi tidak bisa diketik di komputer'
           ],
           answer: 2,
