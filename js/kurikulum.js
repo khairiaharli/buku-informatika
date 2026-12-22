@@ -134,7 +134,7 @@ window.KURIKULUM = [
     ringkasan: 'Merancang, memproduksi, dan memublikasikan karya digital (infografis, podcast, atau video edukasi) secara etis.',
     kataKunci: 'infografis podcast video edukasi publikasi hak cipta konten digital',
     file: 'js/materi/k9-konten-digital.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k9-solusi-algoritmik',
@@ -146,6 +146,6 @@ window.KURIKULUM = [
     ringkasan: 'Berpikir komputasional lanjutan: pengenalan pola, abstraksi, percabangan (IF-ELSE), dan perulangan (LOOP).',
     kataKunci: 'abstraksi pola percabangan if else perulangan loop algoritma proyek',
     file: 'js/materi/k9-solusi-algoritmik.js',
-    status: 'segera'
+    status: 'siap'
   }
 ];
