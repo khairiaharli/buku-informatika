@@ -96,7 +96,7 @@ window.KURIKULUM = [
     ringkasan: 'Merancang urutan langkah logis, pola IPO, penamaan variabel, notasi READ & PRINT, serta flowchart.',
     kataKunci: 'algoritma pseudocode read print variabel flowchart ipo logika',
     file: 'js/materi/k8-algoritma.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k8-etika-digital',
