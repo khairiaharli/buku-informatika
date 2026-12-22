@@ -147,5 +147,81 @@ window.KURIKULUM = [
     kataKunci: 'abstraksi pola percabangan if else perulangan loop algoritma proyek',
     file: 'js/materi/k9-solusi-algoritmik.js',
     status: 'siap'
+  },
+
+  // ==================== PENGAYAAN SEMESTER 2 (KELAS 7 - 9) ====================
+  {
+    id: 'k7-pengayaan-ct',
+
+    kelas: 7,
+    semester: 2,
+    jp: 'Pengayaan',
+    ikon: '🧩',
+    judul: 'Pengayaan 1: Berpikir Komputasional, Biner & Enkripsi',
+    ringkasan: 'Latihan logika unplugged (pola, penjadwalan, list), bilangan biner basis 2, dan sandi Caesar.',
+    kataKunci: 'pengayaan ct unplugged pola penjadwalan list biner enkripsi caesar',
+    file: 'js/materi/k7-pengayaan-ct.js',
+    status: 'segera'
+  },
+  {
+    id: 'k7-pengayaan-digital',
+    kelas: 7,
+    semester: 2,
+    jp: 'Pengayaan',
+    ikon: '⚖️',
+    judul: 'Pengayaan 2: Keseimbangan Digital & Algoritma Sandi',
+    ringkasan: 'Ruang publik virtual, keseimbangan screen time, data personal vs privat, dan algoritma kata sandi aman.',
+    kataKunci: 'pengayaan ruang publik virtual keseimbangan media personal privat kata sandi',
+    file: 'js/materi/k7-pengayaan-digital.js',
+    status: 'segera'
+  },
+  {
+    id: 'k8-pengayaan-sheets',
+    kelas: 8,
+    semester: 2,
+    jp: 'Pengayaan',
+    ikon: '📊',
+    judul: 'Pengayaan 1: Google Sheets Lanjutan',
+    ringkasan: 'Freeze panes, referensi absolut ($), SUMIF/COUNTIF, SUMIFS/COUNTIFS, VLOOKUP/HLOOKUP, dan Pivot Table.',
+    kataKunci: 'pengayaan sheets freeze panes absolut sumif countif sumifs vlookup hlookup pivot table',
+    file: 'js/materi/k8-pengayaan-sheets.js',
+    status: 'segera'
+  },
+  {
+    id: 'k8-pengayaan-komputasi',
+    kelas: 8,
+    semester: 2,
+    jp: 'Pengayaan',
+    ikon: '⚡',
+    judul: 'Pengayaan 2: Matematika Komputasi & Gerbang Logika',
+    ringkasan: 'Fungsi linear, himpunan, konversi Desimal–Biner–Oktal–Heksadesimal, struktur Stack, dan gerbang AND/OR/NOT.',
+    kataKunci: 'pengayaan fungsi himpunan biner oktal heksadesimal stack gerbang logika and or not',
+    file: 'js/materi/k8-pengayaan-komputasi.js',
+    status: 'segera'
+  },
+  {
+    id: 'k9-pengayaan-algoritma',
+    kelas: 9,
+    semester: 2,
+    jp: 'Pengayaan',
+    ikon: '🌳',
+    judul: 'Pengayaan 1: Tree, Graph, Visualisasi & Modularisasi Python',
+    ringkasan: 'Struktur data Tree & Graph, diagram pencar (korelasi), tracing flowchart, serta Function vs Procedure di Python.',
+    kataKunci: 'pengayaan tree graph scatter plot korelasi flowchart tracing modularisasi function procedure python',
+    file: 'js/materi/k9-pengayaan-algoritma.js',
+    status: 'segera'
+  },
+  {
+    id: 'k9-pengayaan-keamanan',
+    kelas: 9,
+    semester: 2,
+    jp: 'Pengayaan',
+    ikon: '🔐',
+    judul: 'Pengayaan 2: Keamanan Siber Lanjutan & Mindfulness',
+    ringkasan: 'Data pribadi umum vs spesifik, jenis serangan siber, keamanan Wi-Fi publik, 2FA, enkripsi, dan mindfulness digital.',
+    kataKunci: 'pengayaan keamanan siber malware ransomware phishing wifi publik 2fa enkripsi mindfulness e-waste',
+    file: 'js/materi/k9-pengayaan-keamanan.js',
+    status: 'segera'
   }
 ];
+
