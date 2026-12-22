@@ -46,7 +46,7 @@ window.KURIKULUM = [
     ringkasan: 'Tabayyun digital, fakta vs opini vs hoaks, 4 pilar kredibilitas, deepfake AI, lateral reading & reverse image.',
     kataKunci: 'tabayyun fakta opini hoaks clickbait deepfake phishing lateral reading reverse image',
     file: 'js/materi/k7-literasi-hoaks.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k7-presentasi',
@@ -58,7 +58,7 @@ window.KURIKULUM = [
     ringkasan: 'Prinsip desain slide Less is More, kontras warna, multimedia, animasi & transisi, serta etika presentasi lisan.',
     kataKunci: 'presentasi google slides powerpoint canva less is more animasi transisi speaker notes',
     file: 'js/materi/k7-presentasi.js',
-    status: 'segera'
+    status: 'siap'
   },
 
   // ==================== KELAS 8 ====================
