@@ -491,4 +491,215 @@ window.MATERI_DATA['k9-konten-digital'] = {
           const c = cases[idx];
           stage.innerHTML = `
             <div style="background:var(--beige-card);border:1.5px solid rgba(16,86,102,0.3);border-radius:14px;padding:16px 18px;margin-bottom:12px;">
-              <div style="font-weight:800;color:var(--midnight-green);margin-bottom:6px
+              <div style="font-weight:800;color:var(--midnight-green);margin-bottom:6px;">${c.title}</div>
+              <p style="margin:0;font-size:14.5px;">${c.desc}</p>
+            </div>
+            <div id="cc-opts" style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">
+              ${c.options.map((o, i) => `<button class="quiz-opt" data-o="${i}">${o}</button>`).join('')}
+            </div>
+            <div id="cc-fb"></div>
+          `;
+
+          const btns = stage.querySelectorAll('#cc-opts button');
+          const fb = stage.querySelector('#cc-fb');
+
+          btns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const pick = Number(btn.dataset.o);
+              btns.forEach((b) => b.classList.remove('correct', 'wrong'));
+              if (pick === c.answer) {
+                btn.classList.add('correct');
+                fb.innerHTML = `<div class="callout callout-moss" style="margin:0;"><strong>✅ Penilaian Tepat!</strong> ${c.explain}</div>`;
+              } else {
+                btn.classList.add('wrong');
+                btns[c.answer].classList.add('correct');
+                fb.innerHTML = `<div class="callout" style="margin:0;"><strong>❌ Kurang Tepat.</strong> ${c.explain}</div>`;
+              }
+            });
+          });
+        }
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            tabBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCase(Number(btn.dataset.i));
+          });
+        });
+
+        renderCase(0);
+      }
+    },
+
+    // ==================== 5. KARTU ISTILAH 3D ====================
+    {
+      type: 'flashcards',
+      title: '5. Kartu Istilah Penting (Klik untuk Membalik)',
+      intro: 'Klik setiap kartu untuk mengingat kembali istilah utama dalam produksi dan publikasi konten digital.',
+      cards: [
+        {
+          icon: '🎬',
+          front: 'Storyboard',
+          back: 'Papan cerita berisi urutan kotak sketsa visual, teks layar, durasi, dan narasi yang disusun pada tahap pra-produksi.'
+        },
+        {
+          icon: '📐',
+          front: 'Rasio Aspek',
+          back: 'Perbandingan lebar dan tinggi bingkai visual, seperti <code class="inline-code">16:9</code> (mendatar), <code class="inline-code">9:16</code> (vertikal), dan <code class="inline-code">1:1</code> (persegi).'
+        },
+        {
+          icon: '🔠',
+          front: 'Hierarki Visual',
+          back: 'Pengaturan ukuran, ketebalan, dan warna elemen desain agar mata pembaca langsung menangkap judul, subjudul, lalu isi secara berurutan.'
+        },
+        {
+          icon: '⬜',
+          front: 'Whitespace',
+          back: 'Ruang kosong di antara teks dan gambar yang membuat tampilan desain terasa lega, rapi, dan mudah dibaca.'
+        },
+        {
+          icon: '©️',
+          front: 'Lisensi CC BY',
+          back: 'Lisensi <em>Creative Commons</em> yang membolehkan penggunaan karya secara gratis dengan syarat <strong>wajib mencantumkan kredit pencipta</strong>.'
+        },
+        {
+          icon: '💬',
+          front: 'Subtitle / Takarir',
+          back: 'Teks tertulis dari narasi suara di dalam video agar isi tetap dapat dipahami tanpa suara maupun oleh penonton tunarungu.'
+        }
+      ]
+    },
+
+    // ==================== 6. PANDUAN PROYEK AKHIR 18 JP & DAFTAR PERIKSA ====================
+    {
+      type: 'accordion',
+      title: '6. Panduan Proyek Produksi Konten (18 JP) & Daftar Periksa Publikasi',
+      intro: 'Klik setiap bagian berikut untuk memilih format karya akhir, melihat tahapan pengerjaan, dan memeriksa kelayakan sebelum dikumpulkan.',
+      items: [
+        {
+          title: 'Pilih 1 dari 3 Jalur Karya Akhir (Berdasarkan Hasil Riset atau Topik Edukasi)',
+          content:
+            '<ol><li><strong>Jalur Infografis / Karosel (Canva):</strong> 1 poster infografis (A4/4:5) atau 5 slide karosel edukatif dengan minimal 1 grafik data, hierarki teks jelas, dan sumber rujukan.</li><li><strong>Jalur Podcast Edukasi (Audio 2–3 Menit):</strong> Rekaman audio jernih berformat <code class="inline-code">.mp3</code> berisi pembukaan, pembahasan 2–3 poin terstruktur, musik latar lembut bebas royalti, dan penutup.</li><li><strong>Jalur Video Edukasi Pendek (60–90 Detik):</strong> Video berformat <code class="inline-code">.mp4</code> (rasio <code class="inline-code">16:9</code> atau <code class="inline-code">9:16</code>) dilengkapi narasi jelas, <em>subtitle</em>, grafis pendukung, dan layar kredit akhir.</li></ol>'
+        },
+        {
+          title: 'Daftar Periksa Wajib Sebelum Publikasi (Pre-Publish Checklist)',
+          content:
+            '<ul><li>✅ <strong>Akurasi Data:</strong> Seluruh angka, tanggal, dan kutipan sudah diverifikasi dari sumber resmi.</li><li>✅ <strong>Ejaan & Keterbacaan:</strong> Tidak ada salah ketik (<em>typo</em>), ukuran teks terbaca jelas di layar ponsel, dan kontras warna aman.</li><li>✅ <strong>Kualitas Audio (untuk Podcast/Video):</strong> Suara narator terdengar jernih dan tidak tertutup musik latar.</li><li>✅ <strong>Keamanan Hak Cipta & Privasi:</strong> Semua foto/ikon/musik memakai aset bebas hak cipta atau berlisensi CC dengan atribusi lengkap, serta semua orang yang terekam sudah memberi izin.</li></ul>'
+        },
+        {
+          title: '4 Aspek Penilaian Proyek Konten Digital',
+          content:
+            '<ol><li><strong>Perencanaan Pra-Produksi (20%):</strong> Kelengkapan naskah dan <em>storyboard</em> yang runtut sebelum eksekusi.</li><li><strong>Kualitas Pesan & Akurasi Materi (30%):</strong> Isi bermanfaat, mudah dipahami audiens, dan didukung fakta/sumber kredibel.</li><li><strong>Kualitas Teknis Visual/Audio (30%):</strong> Tata letak rapi, rasio aspek tepat, pencahayaan/suara bersih, dan penyuntingan halus.</li><li><strong>Etika & Hak Cipta (20%):</strong> Kepatuhan terhadap lisensi aset, pencantuman kredit/sumber, dan penjagaan privasi.</li></ol>'
+        }
+      ]
+    },
+
+    // ==================== 7. KUIS UJI PEMAHAMAN (8 SOAL) ====================
+    {
+      type: 'quiz',
+      title: '7. Kuis Uji Pemahaman Bab II (8 Soal)',
+      intro: 'Kerjakan soal evaluasi berikut untuk mengukur pemahamanmu terhadap seluruh proses produksi dan publikasi konten digital.',
+      questions: [
+        {
+          question:
+            'Menentukan target audiens, menulis naskah pembuka hingga penutup, serta menggambar sketsa urutan adegan (storyboard) merupakan kegiatan pada tahap...',
+          options: [
+            'Pra-produksi',
+            'Produksi',
+            'Pasca-produksi',
+            'Ekspor file'
+          ],
+          answer: 0,
+          explanation:
+            'Pra-produksi adalah seluruh tahap perencanaan (ide, audiens, naskah, dan storyboard) sebelum proses desain atau perekaman dimulai.'
+        },
+        {
+          question:
+            'Kelompok B ingin membuat video edukasi berdurasi 60 detik khusus untuk ditayangkan di layar penuh ponsel melalui Instagram Reels dan YouTube Shorts. Rasio aspek manakah yang paling tepat dipilih sejak awal?',
+          options: ['16:9', '9:16', '4:3', '21:9'],
+          answer: 1,
+          explanation:
+            'Rasio aspek 9:16 (vertikal penuh) adalah standar untuk konten video pendek layar penuh di ponsel seperti Reels dan YouTube Shorts.'
+        },
+        {
+          question:
+            'Mengapa menyisakan ruang kosong (whitespace) di antara blok teks dan ikon pada sebuah infografis sangat penting?',
+          options: [
+            'Agar ukuran file gambar menjadi sangat besar',
+            'Karena ruang kosong membantu mata pembaca fokus pada pesan utama dan membuat infografis tidak terasa penuh sesak',
+            'Supaya desainer tidak perlu menuliskan sumber data',
+            'Karena aplikasi desain tidak mengizinkan lebih dari 10 kata per halaman'
+          ],
+          answer: 1,
+          explanation:
+            'Whitespace memberikan ruang bernapas secara visual sehingga hierarki informasi mudah dipindai dan nyaman dibaca.'
+        },
+        {
+          question:
+            'Saat merekam video penjelasan di dekat jendela kelas pada siang hari, posisi pencahayaan yang paling tepat agar wajah presenter terlihat jelas dan tidak gelap (backlight) adalah...',
+          options: [
+            'Presenter berdiri membelakangi jendela terang sementara kamera menghadap jendela',
+            'Presenter menghadap ke arah jendela/sumber cahaya sementara kamera berada di sisi jendela menghadap presenter',
+            'Mematikan semua lampu dan menutup seluruh tirai jendela',
+            'Menyorotkan lampu senter langsung ke lensa kamera'
+          ],
+          answer: 1,
+          explanation:
+            'Cahaya yang datang dari depan presenter menerangi wajah secara merata, sedangkan cahaya kuat dari belakang menyebabkan efek siluet gelap (backlight).'
+        },
+        {
+          question:
+            'Pada tahap pasca-produksi video edukasi, mengapa penambahan takarir (subtitle) sangat dianjurkan meskipun suara narator sudah jelas?',
+          options: [
+            'Agar durasi video menjadi dua kali lebih lama',
+            'Agar pesan tetap dapat dipahami oleh penonton yang menonton tanpa suara maupun penonton dengan hambatan pendengaran',
+            'Agar musik latar bisa dinaikkan sampai 100%',
+            'Karena format file MP4 tidak bisa diputar tanpa subtitle'
+          ],
+          answer: 1,
+          explanation:
+            'Subtitle meningkatkan aksesibilitas bagi penyandang disabilitas pendengaran sekaligus membantu penonton di tempat umum yang menonton dalam mode senyap.'
+        },
+        {
+          question:
+            'Kamu menemukan sebuah ilustrasi vektor berkualitas tinggi di internet yang memiliki keterangan lisensi "CC BY 4.0". Aturan utama yang wajib dipenuhi jika ingin memakainya di infografismu adalah...',
+          options: [
+            'Membayar biaya royalti tahunan terlebih dahulu',
+            'Mencantumkan nama pencipta dan sumber aslinya (atribusi) pada karya yang kamu buat',
+            'Mengganti seluruh warnanya agar tidak dikenali penciptanya',
+            'Tidak boleh dipakai sama sekali untuk tugas sekolah'
+          ],
+          answer: 1,
+          explanation:
+            'Kode BY pada Creative Commons berarti Attribution (Atribusi), yakni kewajiban menyebutkan nama pembuat dan sumber aslinya.'
+        },
+        {
+          question:
+            'Dalam menyunting podcast edukasi berdurasi 3 menit, suara musik latar yang dipilih ternyata sama kerasnya dengan suara pembicara sehingga penjelasan sulit didengar. Langkah perbaikan pasca-produksi yang paling tepat adalah...',
+          options: [
+            'Menurunkan volume jalur musik latar (audio mixing) ke kisaran 10%–15% agar suara pembicara tetap dominan',
+            'Menaikkan volume kedua jalur ke tingkat maksimum',
+            'Mempercepat rekaman suara pembicara menjadi dua kali lipat',
+            'Mengubah format file dari MP3 menjadi PNG'
+          ],
+          answer: 0,
+          explanation:
+            'Keseimbangan audio (audio mixing) menempatkan suara narasi utama jauh lebih jelas sementara musik latar hanya menjadi pengiring lembut.'
+        },
+        {
+          question:
+            'Sebelum memublikasikan video proyek kelas ke akun media sosial sekolah, tindakan manakah yang paling mencerminkan etika produksi konten digital?',
+          options: [
+            'Langsung mengunggah secepat mungkin tanpa menonton ulang hasil ekspor',
+            'Memasukkan rekaman wajah teman secara diam-diam agar terkesan alami',
+            'Memeriksa ulang kebenaran data, memastikan seluruh aset visual/audio bebas pelanggaran hak cipta, mencantumkan kredit, dan memastikan semua pihak yang terekam telah memberi izin',
+            'Menuliskan judul sensasional (clickbait) yang tidak sesuai dengan isi video agar banyak ditonton'
+          ],
+          answer: 2,
+          explanation:
+            'Publikasi konten yang bertanggung jawab mengutamakan akurasi fakta, kepatuhan hak cipta beserta kredit sumber, dan penghormatan terhadap privasi semua pihak.'
+        }
+      ]
+    }
+  ]
+};
