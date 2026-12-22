@@ -108,7 +108,7 @@ window.KURIKULUM = [
     ringkasan: 'Jejak digital, kata sandi kuat, keamanan privasi akun, dan pencegahan perundungan digital (cyberbullying).',
     kataKunci: 'jejak digital password privasi cyberbullying etika keamanan digital',
     file: 'js/materi/k8-etika-digital.js',
-    status: 'segera'
+    status: 'siap'
   },
 
   // ==================== KELAS 9 ====================
