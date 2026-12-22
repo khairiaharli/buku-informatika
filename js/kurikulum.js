@@ -84,7 +84,7 @@ window.KURIKULUM = [
     ringkasan: 'Rumus dan fungsi dasar (SUM, AVERAGE, MIN, MAX), pengurutan (Sort), penyaringan (Filter), dan visualisasi data.',
     kataKunci: 'sum average min max sort filter grafik analisis data sheets',
     file: 'js/materi/k8-analisis-data.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k8-algoritma',
@@ -122,7 +122,7 @@ window.KURIKULUM = [
     ringkasan: 'Proyek lintas elemen: merancang riset, mengumpulkan dan menganalisis data, serta menyusun laporan ilmiah digital.',
     kataKunci: 'riset kolaboratif laporan data proyek kelas 9',
     file: 'js/materi/k9-riset-tematik.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k9-konten-digital',
