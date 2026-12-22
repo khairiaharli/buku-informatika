@@ -72,7 +72,7 @@ window.KURIKULUM = [
     ringkasan: 'Mengenal data terstruktur, tipe data, dan dasar penggunaan aplikasi lembar kerja (Google Sheets).',
     kataKunci: 'data terstruktur spreadsheet google sheets baris kolom sel',
     file: 'js/materi/k8-data-terstruktur.js',
-    status: 'segera'
+    status: 'siap'
   },
   {
     id: 'k8-analisis-data',
