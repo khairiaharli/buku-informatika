@@ -723,6 +723,253 @@ ENDPROCEDURE`,
       }
     },
 
+    // ==================== 4B. SUBBAB KHUSUS: PERULANGAN (LOOPING) ====================
+    {
+      type: 'tabs',
+      title: '4B. Subbab Khusus: Struktur Kontrol Perulangan (Looping)',
+      intro: 'Pelajari empat bagian berikut secara berurutan untuk menguasai konsep FOR, WHILE, pola algoritma, serta kesalahan umum pada perulangan.',
+      tabs: [
+        {
+          label: '🔁 Konsep & 4 Komponen',
+          content: `
+            <p><strong>Perulangan (<em>looping</em>)</strong> adalah struktur kontrol dalam algoritma dan pemrograman yang memungkinkan komputer mengeksekusi satu atau sekumpulan instruksi secara berulang selama kondisi tertentu terpenuhi.</p>
+            <p>Agar perulangan berjalan benar dan dapat berhenti pada waktunya, terdapat <strong>4 komponen utama</strong>:</p>
+            <ol>
+              <li><strong>Inisialisasi (<em>Initialization</em>):</strong> Penetapan nilai awal variabel pengendali sebelum perulangan dimulai. Contoh: <code class="inline-code">i ← 1</code>.</li>
+              <li><strong>Kondisi / Syarat Berhenti (<em>Condition</em>):</strong> Ekspresi logika (<em>Boolean</em>) yang diperiksa setiap putaran. Selama bernilai <strong>True</strong>, perulangan berjalan; saat <strong>False</strong>, perulangan berhenti. Contoh: <code class="inline-code">i &lt;= 5</code>.</li>
+              <li><strong>Badan Perulangan (<em>Loop Body</em>):</strong> Kumpulan perintah yang dijalankan di setiap iterasi. Contoh: <code class="inline-code">PRINT i</code>.</li>
+              <li><strong>Pembaruan (<em>Update / Iteration</em>):</strong> Perubahan nilai variabel pengendali di akhir putaran agar kondisi suatu saat menjadi <strong>False</strong>. Contoh: <code class="inline-code">i ← i + 1</code>.</li>
+            </ol>
+          `
+        },
+        {
+          label: '⚖️ FOR vs WHILE',
+          content: `
+            <div class="table-wrap">
+              <table class="styled-table">
+                <thead>
+                  <tr>
+                    <th>Aspek</th>
+                    <th>Perulangan FOR (Counted Loop)</th>
+                    <th>Perulangan WHILE (Conditional Loop)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Kapan dipakai</strong></td>
+                    <td>Jumlah pengulangan <strong>sudah diketahui pasti</strong> sebelum loop berjalan.</td>
+                    <td>Jumlah pengulangan <strong>belum diketahui pasti</strong>; bergantung pada suatu kondisi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pengelolaan variabel</strong></td>
+                    <td>Nilai awal, batas akhir, dan kenaikan diatur di kepala perulangan.</td>
+                    <td>Nilai awal ditulis sebelum <code class="inline-code">WHILE</code>, dan pembaruan <strong>wajib</strong> ditulis manual di dalam badan <code class="inline-code">WHILE</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Contoh kasus</strong></td>
+                    <td>Mencetak angka 1 sampai N; menghitung total nilai 30 siswa.</td>
+                    <td>Menghitung berapa hari hingga populasi bakteri mencapai minimal 100 sel.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pseudocode</strong></td>
+                    <td><code class="inline-code">FOR i ← 1 TO N DO ... ENDFOR</code></td>
+                    <td><code class="inline-code">WHILE kondisi DO ... ENDWHILE</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Python</strong></td>
+                    <td><code class="inline-code">for i in range(1, n + 1):</code></td>
+                    <td><code class="inline-code">while kondisi:</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout callout-moss">
+              <div class="callout-title">Catatan Penting Fungsi range() di Python</div>
+              Fungsi <code class="inline-code">range(awal, batas_akhir)</code> berhenti <strong>satu angka sebelum batas_akhir</strong>. Untuk mengulang dari 1 sampai 5, tulis <code class="inline-code">range(1, 6)</code> atau <code class="inline-code">range(1, n + 1)</code>.
+            </div>
+          `
+        },
+        {
+          label: '🧮 3 Pola & Studi Kasus',
+          content: `
+            <p>Tiga pola algoritma paling sering digunakan pada perulangan:</p>
+            <ul>
+              <li><strong>Pencacah (<em>Counter</em>):</strong> Menghitung banyaknya kejadian (<code class="inline-code">jumlah ← 0</code>, lalu <code class="inline-code">jumlah ← jumlah + 1</code>).</li>
+              <li><strong>Akumulator (<em>Accumulator</em>):</strong> Menjumlahkan nilai beruntun (<code class="inline-code">total ← 0</code>, lalu <code class="inline-code">total ← total + nilai</code>).</li>
+              <li><strong>Kombinasi <code class="inline-code">LOOP</code> + <code class="inline-code">IF</code>:</strong> Menyaring data tertentu di dalam setiap putaran.</li>
+            </ul>
+
+            <div class="compare-grid" style="margin-top:10px;">
+              <div class="compare-card">
+                <h4>Pseudocode: Hitung Siswa Remedial (FOR + IF)</h4>
+                <pre class="code-block" style="font-size:12px;margin:6px 0 0;">PROGRAM Hitung_Remedial
+  READ N
+  remedial ← 0
+  FOR i ← 1 TO N DO
+    READ nilai
+    IF nilai &lt; 75 THEN
+      remedial ← remedial + 1
+    ENDIF
+  ENDFOR
+  PRINT remedial
+END</pre>
+              </div>
+              <div class="compare-card accent-moss">
+                <h4>Python (Google Colab)</h4>
+                <pre class="code-block" style="font-size:12px;margin:6px 0 0;">n = int(input("Jumlah siswa: "))
+remedial = 0
+
+for i in range(1, n + 1):
+    nilai = float(input(f"Nilai ke-{i}: "))
+    if nilai &lt; 75:
+        remedial = remedial + 1
+
+print("Jumlah remedial:", remedial)</pre>
+              </div>
+            </div>
+          `
+        },
+        {
+          label: '🐞 4 Kesalahan Umum (Bug)',
+          content: `
+            <ol>
+              <li><strong>Infinite Loop (Perulangan Tak Terbatas):</strong> Lupa memperbarui variabel kondisi pada <code class="inline-code">WHILE</code> sehingga syarat selalu <strong>True</strong> dan program tidak pernah berhenti.</li>
+              <li><strong>Off-by-One Error (Selisih Satu Langkah):</strong> Salah menentukan batas (misal menulis <code class="inline-code">&lt;</code> padahal seharusnya <code class="inline-code">&lt;=</code>, atau <code class="inline-code">range(1, n)</code> padahal seharusnya <code class="inline-code">range(1, n + 1)</code>).</li>
+              <li><strong>Salah Penempatan Inisialisasi:</strong> Meletakkan <code class="inline-code">total ← 0</code> <strong>di dalam</strong> badan perulangan sehingga nilai total terus direset setiap putaran.</li>
+              <li><strong>Kesalahan Indentasi (Python):</strong> Jika <code class="inline-code">print(total)</code> ikut menjorok ke dalam blok <code class="inline-code">for/while</code>, hasil akan tercetak berulang kali di setiap iterasi, bukan sekali di akhir.</li>
+            </ol>
+          `
+        }
+      ]
+    },
+
+    // ==================== 4C. SIMULATOR INTERAKTIF LOOPING & TRACE TABLE ====================
+    {
+      type: 'interactive',
+      title: '4C. Simulator Interaktif Perulangan (FOR & WHILE + Trace Table)',
+      intro: 'Pilih jenis perulangan, ubah nilai masukan, lalu amati perubahan Trace Table dan keluaran program secara otomatis.',
+      html: `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" id="lp-mode-btns">
+          <button type="button" class="filter-pill active" data-lm="for">🔢 FOR: Jumlah Deret 1..N</button>
+          <button type="button" class="filter-pill" data-lm="while">🦠 WHILE: Pertumbuhan Bakteri</button>
+        </div>
+
+        <div style="background:var(--beige-card);border:1.5px solid rgba(16,86,102,0.3);border-radius:12px;padding:14px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <label id="lp-in-lbl" for="lp-val" style="font-size:13px;font-weight:800;color:var(--midnight-green);">Nilai N (1–10):</label>
+              <input type="number" id="lp-val" min="1" max="10" value="5"
+                style="width:90px;padding:6px 10px;border-radius:8px;border:2px solid var(--midnight-green);font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;background:#fff;" />
+            </div>
+            <div id="lp-summary" style="font-size:13.5px;font-weight:800;color:var(--dark-green);"></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start;">
+          <pre id="lp-code" class="code-block" style="margin:0;font-size:12px;"></pre>
+          <div id="lp-trace" class="table-wrap" style="margin:0;"></div>
+        </div>
+      `,
+      onMount(el) {
+        let mode = 'for';
+        const valIn = el.querySelector('#lp-val');
+        const inLbl = el.querySelector('#lp-in-lbl');
+        const sumEl = el.querySelector('#lp-summary');
+        const codeEl = el.querySelector('#lp-code');
+        const traceEl = el.querySelector('#lp-trace');
+
+        function renderLoop() {
+          if (mode === 'for') {
+            let n = parseInt(valIn.value, 10);
+            if (isNaN(n) || n < 1) n = 1;
+            if (n > 10) n = 10;
+
+            codeEl.textContent = `PROGRAM Jumlah_Deret
+  READ N              # N = ${n}
+  total ← 0
+  FOR i ← 1 TO N DO
+    total ← total + i
+  ENDFOR
+  PRINT total
+END`;
+
+            let total = 0;
+            let rows = `<tr><td>Awal</td><td>—</td><td>—</td><td>0</td></tr>`;
+            for (let i = 1; i <= n; i++) {
+              const prev = total;
+              total += i;
+              rows += `<tr><td>${i}</td><td>${i}</td><td>${prev} + ${i}</td><td><strong>${total}</strong></td></tr>`;
+            }
+            rows += `<tr style="background:rgba(131,153,88,0.22);"><td>Selesai</td><td>${n + 1}</td><td>False → Stop</td><td><strong>PRINT ${total}</strong></td></tr>`;
+
+            traceEl.innerHTML = `
+              <table class="styled-table" style="font-size:12px;">
+                <thead><tr><th>Iterasi</th><th>i</th><th>Proses</th><th>total</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            `;
+            sumEl.innerHTML = `Output: <code class="inline-code">total = ${total}</code> (${n} iterasi)`;
+          } else {
+            let target = parseInt(valIn.value, 10);
+            if (isNaN(target) || target < 20) target = 20;
+            if (target > 1000) target = 1000;
+
+            codeEl.textContent = `PROGRAM Pertumbuhan_Bakteri
+  bakteri ← 10
+  hari ← 0
+  WHILE bakteri < ${target} DO
+    bakteri ← bakteri * 2
+    hari ← hari + 1
+  ENDWHILE
+  PRINT hari, bakteri
+END`;
+
+            let bakteri = 10;
+            let hari = 0;
+            let rows = `<tr><td>Awal</td><td>—</td><td>10</td><td>0</td></tr>`;
+            while (bakteri < target) {
+              const condText = `${bakteri} < ${target} (True)`;
+              bakteri *= 2;
+              hari += 1;
+              rows += `<tr><td>${hari}</td><td>${condText}</td><td><strong>${bakteri}</strong></td><td>${hari}</td></tr>`;
+            }
+            rows += `<tr style="background:rgba(131,153,88,0.22);"><td>Stop</td><td>${bakteri} < ${target} (False)</td><td><strong>${bakteri}</strong></td><td><strong>Hari ke-${hari}</strong></td></tr>`;
+
+            traceEl.innerHTML = `
+              <table class="styled-table" style="font-size:12px;">
+                <thead><tr><th>Putaran</th><th>Syarat WHILE</th><th>bakteri</th><th>hari</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            `;
+            sumEl.innerHTML = `Output: <code class="inline-code">Hari ke-${hari} (${bakteri} sel)</code>`;
+          }
+        }
+
+        el.querySelectorAll('#lp-mode-btns button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            el.querySelectorAll('#lp-mode-btns button').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            mode = btn.dataset.lm;
+            if (mode === 'for') {
+              inLbl.textContent = 'Nilai N (1–10):';
+              valIn.min = 1;
+              valIn.max = 10;
+              valIn.value = 5;
+            } else {
+              inLbl.textContent = 'Target Bakteri (20–1000):';
+              valIn.min = 20;
+              valIn.max = 1000;
+              valIn.value = 100;
+            }
+            renderLoop();
+          });
+        });
+
+        valIn.addEventListener('input', renderLoop);
+        renderLoop();
+      }
+    },
+
     // ==================== 5. KARTU ISTILAH 3D ====================
     {
       type: 'flashcards',
