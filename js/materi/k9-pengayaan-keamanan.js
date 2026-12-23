@@ -501,7 +501,7 @@ window.MATERI_DATA['k9-pengayaan-keamanan'] = {
     // ==================== 6. TUGAS DISKUSI PENDAMPING BUKU BOS ====================
     {
       type: 'accordion',
-      title: '6. Aktivitas Diskusi & Audit (Pendamping Buku BOS Kelas IX Rev. 2025)',
+      title: '6. Aktivitas Diskusi & Audit (Pendamping Buku BOSP Kelas IX Rev. 2025)',
       intro: 'Klik setiap aktivitas berikut untuk dikerjakan secara berkelompok di kelas.',
       items: [
         {
